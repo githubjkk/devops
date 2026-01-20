@@ -1,0 +1,14 @@
+apiVersion: v2
+name: middleware
+description: A Helm chart for deploying microservice middleware on Kubernetes
+type: application
+version: 0.1.0
+appVersion: "1.0"
+keywords:
+  - mysql
+  - nacos
+  - seata
+  - rabbitmq
+  - redis
+maintainers:
+  - name: DevOps Team

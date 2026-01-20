@@ -1,0 +1,37 @@
+# Patterns to ignore when building packages.
+# This supports shell glob patterns.
+#
+# Common VCS dirs
+.git/
+.gitignore
+.bzr/
+.bzrignore
+.hg/
+.hgignore
+.svn/
+# Common backup files
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.log
+# Misc
+.env
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+# Test files
+test/
+tests/
+*_test.go
+# Build artifacts
+dist/
+build/
+.terraform/
+# IDE
+.vscode
+.idea
+*.code-workspace

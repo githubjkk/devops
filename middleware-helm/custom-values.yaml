@@ -1,0 +1,61 @@
+# 自定义Values配置示例
+# 根据实际需求修改此文件，然后使用:
+# helm install middleware ./middleware-helm -n default -f custom-values.yaml
+
+global:
+  namespace: default
+  imagePullPolicy: IfNotPresent
+
+# MySQL配置示例
+mysql:
+  enabled: true
+  replicaCount: 1
+  persistence:
+    size: 10Gi
+  auth:
+    rootPassword: "root123456"
+    database: nacos_config
+    user: nacos
+    password: "nacos123456"
+    seataUser: seata
+    seataPassword: "seata123456"
+
+# Nacos配置示例
+nacos:
+  enabled: true
+  replicaCount: 1
+  mode: standalone
+  ingress:
+    enabled: true
+    hosts:
+      - host: nacos.local
+        paths:
+          - path: /
+            pathType: Prefix
+
+# Seata配置示例
+seata:
+  enabled: true
+  replicaCount: 1
+  mode: standalone
+  mysql:
+    host: mysql
+    port: 3306
+    database: seata
+    user: seata
+    password: "seata123456"
+
+# RabbitMQ配置示例
+rabbitmq:
+  enabled: true
+  replicaCount: 1
+  auth:
+    username: guest
+    password: "guest"
+
+# Redis配置示例
+redis:
+  enabled: true
+  replicaCount: 1
+  persistence:
+    size: 2Gi

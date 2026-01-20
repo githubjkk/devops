@@ -1,0 +1,152 @@
+# Global settings
+global:
+  namespace: default
+  imagePullPolicy: IfNotPresent
+
+# MySQL Configuration
+mysql:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: docker.m.daocloud.io/mysql
+    tag: "8.0"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 3306
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  persistence:
+    enabled: true
+    storageClassName: managed-nfs-storage
+    size: 10Gi
+    mountPath: /var/lib/mysql
+  auth:
+    rootPassword: "root123456"
+    database: nacos_config
+    user: nacos
+    password: "nacos123456"
+  # Additional users for seata
+  seataUser: seata
+  seataPassword: "seata123456"
+
+# Nacos Configuration
+nacos:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: docker.m.daocloud.io/nacos/nacos-server
+    tag: "v2.2.0"
+    pullPolicy: IfNotPresent
+  mode: standalone
+  service:
+    type: ClusterIP
+    port: 8848
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  mysql:
+    enabled: true
+    url: "jdbc:mysql://mysql:3306/nacos_config?characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=UTC"
+    user: nacos
+    password: "nacos123456"
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      kubernetes.io/ingress.class: nginx
+    hosts:
+      - host: nacos.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+
+# Seata Configuration
+seata:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: harbor.stardance/library/seata-server
+    tag: "1.7.0"
+    pullPolicy: IfNotPresent
+  mode: standalone
+  service:
+    type: ClusterIP
+    port: 8091
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  mysql:
+    enabled: true
+    host: mysql
+    port: 3306
+    user: seata
+    password: "seata123456"
+    database: seata
+
+# RabbitMQ Configuration
+rabbitmq:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: docker.m.daocloud.io/rabbitmq
+    tag: "3.12-management-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    ports:
+      amqp: 5672
+      management: 15672
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  auth:
+    username: guest
+    password: "guest"
+    erlangCookie: "mycookie"
+
+# Redis Configuration
+redis:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: docker.m.daocloud.io/redis
+    tag: "7.0-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 6379
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  persistence:
+    enabled: true
+    storageClassName: managed-nfs-storage
+    size: 2Gi
+    mountPath: /data
+
+# Database initialization
+dbinit:
+  enabled: true
